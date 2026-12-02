@@ -13,6 +13,8 @@ import zipfile
 import numpy as np
 import pandas as pd
 
+from har.config import Config
+
 
 URL = ("https://archive.ics.uci.edu/static/public/240/"
        "human+activity+recognition+using+smartphones.zip")
@@ -224,3 +226,14 @@ def assert_no_leakage(**parts):
         assert not overlap, f"{a}/{b} share subjects {sorted(overlap)}"
     print("no subject overlap: " +
           ", ".join(f"{n} {len(s)} subjects" for n, s in ids.items()))
+
+
+def prepare_data():
+    dataset_dir = download_dataset(Config.DATA_RAW, Config.DATA_ZIPS)
+    data = load_dataset(dataset_dir, Config.RAW_CACHE_PATH)
+    verify(data)
+    splits = load_or_create_splits(Config.SPLITS_PATH, data)
+    train, val = split_train_val(data["train"], splits)
+    test = data["test"]
+    assert_no_leakage(train=train, val=val, test=test)
+    return data, train, val, test
