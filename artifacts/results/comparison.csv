@@ -1,0 +1,5 @@
+Metric,MLP (Engineered Features),1D CNN (Raw Signals)
+Parameters,177542.0,173254.0
+Training Time (s),33.04,444.12
+Test Accuracy,0.9481,0.924
+Test Macro-F1,0.9472,0.9236

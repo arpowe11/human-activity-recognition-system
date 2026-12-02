@@ -1,0 +1,5 @@
+Model,Training Time (s),Val Loss,Val Accuracy
+MLP_Model,41.0,0.0777,0.9673
+CNN_1D_Model,411.51,0.0585,0.9747
+MLP_Model,33.04,0.0777,0.9673
+CNN_1D_Model,444.12,0.0585,0.9747
