@@ -14,18 +14,20 @@ notebook cells into `src/har/`.
 | Metric | MLP (Engineered Features) | 1D CNN (Raw Signals) |
 |---|---|---|
 | Parameters | 177,542 | 173,254 |
-| Test Accuracy | 0.9481 | 0.9240 |
-| Test Macro-F1 | 0.9472 | 0.9236 |
+| Test Accuracy | 0.9542 | 0.9209 |
+| Test Macro-F1 | 0.9532 | 0.9200 |
 
-See `artifacts/results/comparison.csv` for the generated version of this table and
-`docs/equivalence.md` for proof it matches the original notebook run exactly.
+This table is from a full local retrain on this machine (not the original Colab
+run). See `artifacts/results/comparison.csv` for the generated version and
+`docs/equivalence.md` for how these numbers compare to the original notebook run
+(close, not identical — expected, given different hardware/library versions).
 
 ![Confusion matrices](artifacts/figures/confusion_matrices.png)
 ![Learning curves](artifacts/figures/learning_curves.png)
 ![Per-subject generalization](artifacts/figures/per_subject_generalization.png)
 
-The CNN has the better validation score (97.5% vs. 96.7%) but the worse test score,
-mainly losing on SITTING (recall 0.70) vs. STANDING (precision 0.77) — see
+The CNN has the better validation accuracy (96.3% vs. 95.8%) but the worse test
+score, mainly losing on SITTING (recall 0.65) vs. STANDING (precision 0.75) — see
 `docs/equivalence.md` for the full per-class breakdown.
 
 ## Quickstart
@@ -57,7 +59,8 @@ python scripts/run_pipeline.py --stages eval # fast path: re-evaluate the saved 
 ├── scripts/
 │   └── run_pipeline.py     # CLI entry point (see Quickstart)
 ├── notebooks/
-│   └── har_main.ipynb      # slimmed presentation notebook calling the package
+│   ├── har_main.ipynb      # slimmed presentation notebook calling the package
+│   └── original/            # original Colab notebook, kept for provenance
 ├── tests/                  # pytest unit tests + static leakage-guardrail checks
 ├── artifacts/
 │   ├── figures/            # committed PNGs (dpi=150)
@@ -103,10 +106,11 @@ Full write-up: `docs/methodology.md`.
 * `keras.utils.set_random_seed(42)` plus `tf.config.experimental.enable_op_determinism()`
   before building each model.
 * `artifacts/results/environment.json` records the exact library versions and
-  platform a given run used. The original reported numbers were produced on Colab
-  CPU (`python 3.13.18, tensorflow 2.21.0, keras 3.13.2, numpy 2.4.6, pandas 2.2.3,
-  scikit-learn 1.6.1`); this repo's `pyproject.toml` declares compatible ranges
-  rather than pinning to that exact build.
+  platform that produced the headline numbers above. The *original* notebook's
+  numbers were produced on Colab CPU (`python 3.13.18, tensorflow 2.21.0, keras
+  3.13.2, numpy 2.4.6, pandas 2.2.3, scikit-learn 1.6.1`) — see `docs/equivalence.md`
+  for both runs side by side. This repo's `pyproject.toml` declares compatible
+  ranges rather than pinning to either exact build.
 * `artifacts/results/splits.json` is committed, so every run reads the identical
   subject split rather than regenerating it.
 
