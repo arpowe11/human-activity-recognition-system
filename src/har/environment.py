@@ -5,6 +5,7 @@ import pandas as pd
 import sklearn
 
 def capture_environment(out_path):
+    """Record the exact library versions and platform this run used, and write them to out_path."""
     env = {
         'python': sys.version.split()[0], 'tensorflow': tf.__version__,
         'keras': keras.__version__, 'numpy': np.__version__,

@@ -70,10 +70,12 @@ def download_dataset(raw_dir, zip_dir):
 
 
 def _read_txt(path, dtype):
+    """Read a whitespace-delimited UCI HAR text file into a numpy array."""
     return pd.read_csv(path, sep=r"\s+", header=None, dtype=dtype).to_numpy()
 
 
 def load_partition(dataset_dir, split):
+    """Load one official partition (train/test) from its raw text files."""
     d = Path(dataset_dir) / split
     X = _read_txt(d / f"X_{split}.txt", np.float32)
     y_raw = _read_txt(d / f"y_{split}.txt", np.int64).ravel()
@@ -229,6 +231,7 @@ def assert_no_leakage(**parts):
 
 
 def prepare_data():
+    """Download, load, split, and leakage-check the dataset in one call."""
     dataset_dir = download_dataset(Config.DATA_RAW, Config.DATA_ZIPS)
     data = load_dataset(dataset_dir, Config.RAW_CACHE_PATH)
     verify(data)

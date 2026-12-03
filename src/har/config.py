@@ -29,6 +29,7 @@ class Config:
 
     @staticmethod
     def ensure_dirs() -> None:
+        """Create the data/artifacts directories above if they don't already exist."""
         for path in (
             Config.DATA_RAW,
             Config.DATA_ZIPS,

@@ -20,6 +20,7 @@ HISTORY_FILENAMES = {
 
 
 def get_callbacks(model_name, results_dir=Config.RESULTS_DIR):
+    """Build the EarlyStopping/ReduceLROnPlateau/ModelCheckpoint callbacks for training."""
     checkpoint_path = results_dir / f"{model_name}_best.keras"
     return [
         EarlyStopping(monitor='val_loss', patience=15, restore_best_weights=True, verbose=1),
@@ -29,6 +30,7 @@ def get_callbacks(model_name, results_dir=Config.RESULTS_DIR):
 
 
 def log_experiment(model_name, elapsed_time, val_loss, val_accuracy, experiments_csv_path=Config.EXPERIMENTS_CSV):
+    """Append one run's result row to the experiments.csv log."""
     new_row = pd.DataFrame([{
         'Model': model_name,
         'Training Time (s)': round(elapsed_time, 2),
@@ -45,6 +47,7 @@ def log_experiment(model_name, elapsed_time, val_loss, val_accuracy, experiments
 
 
 def train_model(builder, X_train, y_train, X_val, y_val, model_name, results_dir=Config.RESULTS_DIR):
+    """Seed, build, compile, fit, and log one model; saves its best checkpoint and history."""
     # Seed for reproducibility
     keras.utils.set_random_seed(Config.SEED)
     tf.config.experimental.enable_op_determinism()

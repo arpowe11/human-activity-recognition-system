@@ -16,6 +16,7 @@ from har.data import ACTIVITY_NAMES
 
 
 def load_eval_inputs(cache_path, results_dir):
+    """Load the preprocessed test arrays and both best-weight models."""
     print("Loading preprocessed dataset partitions...")
     loaded_data = np.load(cache_path)
 
@@ -34,6 +35,7 @@ def load_eval_inputs(cache_path, results_dir):
 
 
 def predict_and_score(model, X, y, label):
+    """Predict on X and return preds, accuracy, and macro-F1 against y."""
     pred_probs = model.predict(X, verbose=0)
     preds = np.argmax(pred_probs, axis=1)
 
@@ -46,11 +48,13 @@ def predict_and_score(model, X, y, label):
 
 
 def print_reports(y, preds, target_names, title):
+    """Print the sklearn per-class classification report under a title."""
     print(f"\n--- {title} Classification Report ---")
     print(classification_report(y, preds, target_names=target_names))
 
 
 def plot_learning_curves(results_dir, figures_dir):
+    """Save learning_curves.png: MLP/CNN accuracy and loss curves from their saved histories."""
     print("Generating Learning Curves...")
     with open(results_dir / 'mlp_history.json', 'r') as f:
         mlp_history = json.load(f)
@@ -100,6 +104,7 @@ def plot_learning_curves(results_dir, figures_dir):
 
 
 def plot_confusion_matrices(y_test, mlp_preds, cnn_preds, figures_dir):
+    """Save confusion_matrices.png: row-normalized confusion matrices for both models."""
     print("Generating and saving confusion matrices...")
     fig, axes = plt.subplots(1, 2, figsize=(18, 7))
 
@@ -125,6 +130,7 @@ def plot_confusion_matrices(y_test, mlp_preds, cnn_preds, figures_dir):
 
 def save_comparison(mlp_model, cnn_model, mlp_acc, mlp_f1, cnn_acc, cnn_f1,
                      experiments_csv_path=Config.EXPERIMENTS_CSV, comparison_csv_path=Config.COMPARISON_CSV):
+    """Build and save comparison.csv: params, training time, test accuracy/macro-F1 for both models."""
     print("Saving comparison table...")
     experiments_df = pd.read_csv(experiments_csv_path)
     # Reads the latest run per model (experiments.csv is an append-only log); see docs/equivalence.md.
@@ -145,6 +151,7 @@ def save_comparison(mlp_model, cnn_model, mlp_acc, mlp_f1, cnn_acc, cnn_f1,
 
 
 def paired_error_analysis(y_test, mlp_preds, cnn_preds):
+    """Count windows both/neither/only-one model got right on the test set."""
     print("Performing paired error analysis...")
     correct_mlp = (mlp_preds == y_test)
     correct_cnn = (cnn_preds == y_test)
@@ -171,6 +178,7 @@ def paired_error_analysis(y_test, mlp_preds, cnn_preds):
 
 
 def per_subject_accuracy(y_test, test_subjects, mlp_preds, cnn_preds, figures_dir):
+    """Save per_subject_generalization.png: per-subject test accuracy for both models."""
     print("Calculating per-subject accuracy distribution...")
     unique_test_subjects = np.unique(test_subjects)
     subject_accuracies = []
@@ -209,6 +217,7 @@ def per_subject_accuracy(y_test, test_subjects, mlp_preds, cnn_preds, figures_di
 def run_evaluation(test_subjects, cache_path=Config.PREPROCESSED_CACHE_PATH, results_dir=Config.RESULTS_DIR,
                     figures_dir=Config.FIGURES_DIR, experiments_csv_path=Config.EXPERIMENTS_CSV,
                     comparison_csv_path=Config.COMPARISON_CSV):
+    """Run the full test-set evaluation: reports, figures, comparison table, error analysis."""
     X_test, signals_test, y_test, mlp_model, cnn_model = load_eval_inputs(cache_path, results_dir)
 
     mlp_preds, mlp_acc, mlp_f1 = predict_and_score(mlp_model, X_test, y_test, 'MLP')

@@ -13,10 +13,12 @@ from har.data import ACTIVITY_NAMES
 
 
 def _labels_map():
+    """Map integer label indices to activity names."""
     return {idx: name for idx, name in enumerate(ACTIVITY_NAMES)}
 
 
 def plot_class_distribution(train, val, test, figures_dir):
+    """Save class_distribution.png: activity counts across train/val/test."""
     train_labels = train['y']
     val_labels = val['y']
     test_labels = test['y']
@@ -45,6 +47,7 @@ def plot_class_distribution(train, val, test, figures_dir):
 
 
 def plot_windows_per_subject(train, val, test, figures_dir):
+    """Save windows_per_subject.png: window counts per subject, by partition."""
     train_subjects = train['subjects']
     val_subjects = val['subjects']
     test_subjects = test['subjects']
@@ -70,6 +73,7 @@ def plot_windows_per_subject(train, val, test, figures_dir):
 
 
 def plot_raw_signals(train, figures_dir):
+    """Save raw_signals_per_activity.png: one raw signal window per activity."""
     train_labels = train['y']
 
     # Plot the raw body acceleration channels (x, y, z), not a magnitude.
@@ -100,6 +104,7 @@ def plot_raw_signals(train, figures_dir):
 
 
 def plot_sitting_vs_standing(train, figures_dir):
+    """Save sitting_vs_standing.png: engineered-feature boxplots for the two stationary classes."""
     train_labels = train['y']
 
     # Analyze feature differences on stationary channels (SITTING vs STANDING)
@@ -126,6 +131,7 @@ def plot_sitting_vs_standing(train, figures_dir):
 
 
 def plot_pca(train, figures_dir):
+    """Save pca_clustering.png: 2D PCA of the 561 features, colored by activity and by subject."""
     train_labels = train['y']
     train_subjects = train['subjects']
     labels_map = _labels_map()
@@ -155,6 +161,7 @@ def plot_pca(train, figures_dir):
 
 
 def run_eda(train, val, test, figures_dir):
+    """Generate and save all five EDA figures."""
     figures_dir.mkdir(parents=True, exist_ok=True)
     print(f"Figures will be saved to: {figures_dir}")
 
